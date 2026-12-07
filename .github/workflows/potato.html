@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)http://127.0.0.1:8765/company-game.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="가상의 테크 기업을 운영하고 분기 결정을 내리며 모의 주식시장에 투자하는 무제한 경영 시뮬레이션.">
+  <title>NOVA SYSTEMS — 경영 콘솔</title>
+  <link rel="stylesheet" href="./potato_files/company-game.css">
+  <script src="./potato_files/company-game.js.다운로드" defer=""></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="http://127.0.0.1:8765/company-game.html" aria-label="NOVA SYSTEMS 경영 콘솔 홈">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-copy"><strong id="companyNameLabel">NOVA SYSTEMS</strong><small>경영 콘솔</small></span>
+      </a>
+      <nav class="masthead-actions" aria-label="게임 메뉴">
+        <a class="nav-link" href="http://127.0.0.1:8765/index.html">비행 시뮬레이터</a>
+        <button class="utility-button" id="saveButton" type="button">지금 저장</button>
+        <button class="utility-button reset-button" id="resetButton" type="button">새 회사</button>
+      </nav>
+    </header>
+
+    <main class="game-shell">
+      <section class="intro-row" aria-labelledby="pageTitle">
+        <div>
+          <h1 id="pageTitle">한 분기, 한 번의 결정. 회사의 방향이 바뀝니다.</h1>
+          <p>대표이사 <strong id="ceoNameLabel">이도현</strong> · 당신의 결정이 기술과 시장에 남기는 변화를 확인하세요.</p>
+        </div>
+        <p class="save-status" id="saveStatus" role="status" aria-live="polite">첫 결정부터 자동으로 저장됩니다.</p>
+      </section>
+
+      <form class="identity-strip" id="companyIdentityForm">
+        <div class="identity-heading">
+          <strong>회사 프로필</strong>
+          <span>이름과 종목 코드는 언제든 바꿀 수 있습니다.</span>
+        </div>
+        <label>회사 이름
+          <input id="companyNameInput" name="companyName" type="text" value="NOVA SYSTEMS" maxlength="36" autocomplete="organization" required="">
+        </label>
+        <label>대표 이름
+          <input id="ceoNameInput" name="ceoName" type="text" value="이도현" maxlength="24" autocomplete="name" required="">
+        </label>
+        <label>종목 코드
+          <input id="tickerInput" name="ticker" type="text" value="NOVA" minlength="2" maxlength="5" pattern="[A-Za-z0-9]{2,5}" autocapitalize="characters" required="">
+        </label>
+        <button class="profile-button" type="submit">프로필 저장</button>
+      </form>
+
+      <section class="quarter-strip" aria-label="현재 운영 정보">
+        <div class="quarter-stamp">
+          <span class="status-light" aria-hidden="true"></span>
+          <span>운영 중</span>
+          <strong id="quarterLabel">2027년 1분기</strong>
+        </div>
+        <p>일상 운영 흐름 <strong id="operatingFlow">+₩0.7조</strong><span> / 분기</span></p>
+        <p class="sandbox-note">무제한 샌드박스 · 언제든 새 회사로 시작 가능</p>
+      </section>
+
+      <div class="dashboard-grid">
+        <aside class="instrument-panel metrics-panel" aria-labelledby="metricsTitle">
+          <div class="panel-heading">
+            <h2 id="metricsTitle">회사 상태</h2>
+            <span class="panel-code">실시간 지표</span>
+          </div>
+
+          <div class="cash-readout metric-block">
+            <span class="metric-label">가용 현금</span>
+            <strong id="cashValue">₩18.4조</strong>
+            <small>일상 운영과 투자에 사용</small>
+          </div>
+
+          <div class="value-readout metric-block">
+            <span class="metric-label">기업 가치</span>
+            <strong id="valuationValue">₩86.2조</strong>
+            <svg class="trajectory-chart" viewBox="0 0 240 88" role="img" aria-labelledby="chartTitle chartDescription">
+              <title id="chartTitle">기업 가치 추이</title>
+              <desc id="chartDescription">최근 1개 구간에서 기업 가치가 ₩86.2조에서 ₩86.2조로 변했습니다.</desc>
+              <path class="chart-grid" d="M8 20H232M8 44H232M8 68H232"></path>
+              <path id="valuationPath" class="chart-line" d="M232 72"></path>
+              <circle id="valuationPoint" class="chart-point" cx="232" cy="72" r="4"></circle>
+            </svg>
+            <small id="chartCaption">첫 분기 기록을 기다리는 중</small>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-heading"><span>대중 신뢰</span><strong id="trustValue">65 / 100</strong></div>
+            <div class="meter-track" role="progressbar" aria-label="대중 신뢰" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span id="trustBar" style="--fill: 0.65;"></span></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-heading"><span>직원 사기</span><strong id="moraleValue">68 / 100</strong></div>
+            <div class="meter-track morale-track" role="progressbar" aria-label="직원 사기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span id="moraleBar" style="--fill: 0.68;"></span></div>
+          </div>
+
+          <p class="metric-footnote" id="healthSignal" data-tone="steady">안정적인 운영 기반을 유지하고 있습니다.</p>
+        </aside>
+
+        <section class="decision-console" aria-labelledby="decisionTitle">
+          <div class="signal-header">
+            <span class="signal-dot" aria-hidden="true"></span>
+            <span id="sectorLabel">시장 신호 · 모빌리티</span>
+            <span class="signal-quarter" id="decisionQuarter">2027 · Q1</span>
+          </div>
+          <div class="briefing-copy">
+            <h2 id="decisionTitle">배터리 공장, 생산 일정이 밀리고 있습니다.</h2>
+            <p id="decisionDescription">실리콘 음극 셀의 초기 충·방전 수율이 예상보다 낮습니다. 출시 속도와 현장 팀의 부담 사이에서 우선순위를 정해야 합니다.</p>
+          </div>
+          <div class="choice-heading">
+            <h3>어떤 결정을 내릴까요?</h3>
+            <span>선택 즉시 다음 분기로 진행</span>
+          </div>
+          <div class="decision-options" id="decisionOptions" aria-label="경영 선택지"><button type="button" class="choice-button" data-option-index="0" aria-label="1번: 공정 개선팀을 긴급 투입한다. 현장 인력을 보강하고 생산 라인을 다시 설계합니다."><span class="choice-number">1</span><span class="choice-copy"><strong>공정 개선팀을 긴급 투입한다</strong><small>현장 인력을 보강하고 생산 라인을 다시 설계합니다.</small><small class="choice-effects">분기 후 현금 −₩0.5조 · 시총 +₩2.4조 · 신뢰 +1점 · 사기 +4점 · 사업 실행력 +9점</small></span><span class="choice-arrow">›</span></button><button type="button" class="choice-button" data-option-index="1" aria-label="2번: 출시 일정을 조정하고 품질을 지킨다. 속도는 늦추지만 검증과 팀의 회복 시간을 확보합니다."><span class="choice-number">2</span><span class="choice-copy"><strong>출시 일정을 조정하고 품질을 지킨다</strong><small>속도는 늦추지만 검증과 팀의 회복 시간을 확보합니다.</small><small class="choice-effects">분기 후 현금 +₩0.4조 · 시총 +₩0.9조 · 신뢰 +5점 · 사기 +6점 · 사업 실행력 +4점</small></span><span class="choice-arrow">›</span></button><button type="button" class="choice-button" data-option-index="2" aria-label="3번: 현재 라인으로 생산량을 밀어붙인다. 단기 비용은 줄지만 품질 리스크가 커집니다."><span class="choice-number">3</span><span class="choice-copy"><strong>현재 라인으로 생산량을 밀어붙인다</strong><small>단기 비용은 줄지만 품질 리스크가 커집니다.</small><small class="choice-effects">분기 후 현금 +₩1.3조 · 시총 +₩1.8조 · 신뢰 -8점 · 사기 -5점 · 사업 실행력 -3점</small></span><span class="choice-arrow">›</span></button></div>
+          <p class="decision-result" id="decisionResult" role="status" aria-live="polite">첫 결정을 내리면 회사의 변화가 여기에 기록됩니다.</p>
+        </section>
+
+        <aside class="instrument-panel portfolio-panel" aria-labelledby="portfolioTitle">
+          <div class="panel-heading">
+            <h2 id="portfolioTitle">사업 포트폴리오</h2>
+            <span class="panel-code">4개 사업부</span>
+          </div>
+          <p class="panel-intro">각 사업의 실행력을 키우며 균형을 잡으세요.</p>
+          <ul class="division-list" id="divisionList">
+            <li class="division-row" data-division="mobility">
+              <div><strong>모빌리티</strong><span>전기차 · 에너지</span></div>
+              <b class="division-score">61</b>
+              <div class="division-track" role="progressbar" aria-label="모빌리티 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61"><span style="--fill: 0.61;"></span></div>
+            </li>
+            <li class="division-row" data-division="orbital">
+              <div><strong>오빗 랩</strong><span>우주 · 발사체</span></div>
+              <b class="division-score">55</b>
+              <div class="division-track" role="progressbar" aria-label="오빗 랩 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span style="--fill: 0.55;"></span></div>
+            </li>
+            <li class="division-row" data-division="intelligence">
+              <div><strong>인텔리전스</strong><span>AI · 자동화</span></div>
+              <b class="division-score">58</b>
+              <div class="division-track" role="progressbar" aria-label="인텔리전스 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span style="--fill: 0.58;"></span></div>
+            </li>
+            <li class="division-row" data-division="signal">
+              <div><strong>시그널</strong><span>소셜 · 커뮤니티</span></div>
+              <b class="division-score">52</b>
+              <div class="division-track" role="progressbar" aria-label="시그널 실행력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span style="--fill: 0.52;"></span></div>
+            </li>
+          </ul>
+          <p class="portfolio-footnote">실행력은 해당 사업의 분기 운영 수익에도 반영됩니다.</p>
+        </aside>
+      </div>
+
+      <section class="market-panel instrument-panel" aria-labelledby="marketTitle">
+        <div class="panel-heading">
+          <div class="market-title-group">
+            <h2 id="marketTitle">가상 주식시장</h2>
+            <span class="market-disclaimer">모의 시세 · 실제 거래와 무관</span>
+          </div>
+          <span class="panel-code">모의 거래소</span>
+        </div>
+
+        <div class="issuer-strip" aria-label="내 회사 상장 정보">
+          <div><span>내 회사</span><strong id="issuerName">NOVA SYSTEMS</strong></div>
+          <div><span>종목 코드</span><strong id="issuerTicker">NOVA</strong></div>
+          <div>
+            <span>현재 주가</span>
+            <strong id="issuerPrice">₩26,938</strong>
+            <small id="issuerChange" data-direction="flat">— 0.0%</small>
+          </div>
+          <div><span>시가총액</span><strong id="issuerValuation">₩86.2조</strong></div>
+          <div><span>발행 주식</span><strong>32억 주</strong></div>
+        </div>
+
+        <div class="market-account" aria-label="개인 투자 계정">
+          <div><span>투자 가능 현금</span><strong id="investmentCash">₩50.0억</strong></div>
+          <div><span>보유 주식 평가액</span><strong id="investmentValue">₩0</strong></div>
+          <div><span>누적 손익</span><strong id="investmentReturn" data-direction="flat">₩0</strong></div>
+        </div>
+        <p class="market-status" id="marketStatus" role="status" aria-live="polite">분기마다 모의 시세가 바뀝니다. 주문 수량을 입력해 매수하거나 매도하세요.</p>
+        <ul class="security-list" id="securityList" aria-label="거래 가능한 가상 기술 기업 주식"><li class="security-row" data-ticker="EVOL"><span class="security-ident"><b class="security-ticker">EVOL</b><span class="security-name"><strong>에코모션</strong><span>배터리 · 전기차</span></span></span><strong class="security-quote">₩31,200</strong><span class="security-change" data-direction="flat">— 0.0%</span><span class="security-position">보유 수량<strong>0주</strong></span><span class="trade-controls"><label>주문<input type="number" min="1" max="1000000" step="1" inputmode="numeric" aria-label="에코모션 주문 수량"></label><button type="button" class="trade-button buy-button" data-stock-action="buy">매수</button><button type="button" class="trade-button" data-stock-action="sell">매도</button></span></li><li class="security-row" data-ticker="ORBT"><span class="security-ident"><b class="security-ticker">ORBT</b><span class="security-name"><strong>오비탈웍스</strong><span>재사용 발사체 · 위성</span></span></span><strong class="security-quote">₩45,500</strong><span class="security-change" data-direction="flat">— 0.0%</span><span class="security-position">보유 수량<strong>0주</strong></span><span class="trade-controls"><label>주문<input type="number" min="1" max="1000000" step="1" inputmode="numeric" aria-label="오비탈웍스 주문 수량"></label><button type="button" class="trade-button buy-button" data-stock-action="buy">매수</button><button type="button" class="trade-button" data-stock-action="sell">매도</button></span></li><li class="security-row" data-ticker="MIND"><span class="security-ident"><b class="security-ticker">MIND</b><span class="security-name"><strong>마인드웨어</strong><span>AI · 로봇</span></span></span><strong class="security-quote">₩27,800</strong><span class="security-change" data-direction="flat">— 0.0%</span><span class="security-position">보유 수량<strong>0주</strong></span><span class="trade-controls"><label>주문<input type="number" min="1" max="1000000" step="1" inputmode="numeric" aria-label="마인드웨어 주문 수량"></label><button type="button" class="trade-button buy-button" data-stock-action="buy">매수</button><button type="button" class="trade-button" data-stock-action="sell">매도</button></span></li><li class="security-row" data-ticker="LINK"><span class="security-ident"><b class="security-ticker">LINK</b><span class="security-name"><strong>링크스퀘어</strong><span>소셜 · 클라우드</span></span></span><strong class="security-quote">₩18,900</strong><span class="security-change" data-direction="flat">— 0.0%</span><span class="security-position">보유 수량<strong>0주</strong></span><span class="trade-controls"><label>주문<input type="number" min="1" max="1000000" step="1" inputmode="numeric" aria-label="링크스퀘어 주문 수량"></label><button type="button" class="trade-button buy-button" data-stock-action="buy">매수</button><button type="button" class="trade-button" data-stock-action="sell">매도</button></span></li></ul>
+      </section>
+
+      <div class="lower-grid">
+        <section class="instrument-panel log-panel" aria-labelledby="logTitle">
+          <div class="panel-heading">
+            <h2 id="logTitle">경영 기록</h2>
+            <span class="panel-code" id="logCount">0분기</span>
+          </div>
+          <ol class="decision-log" id="decisionLog"><li class="empty-log">첫 분기 결정을 내리면 이곳에 기록됩니다.</li></ol>
+        </section>
+
+        <section class="instrument-panel milestone-panel" aria-labelledby="milestoneTitle">
+          <div class="panel-heading">
+            <h2 id="milestoneTitle">경영 목표</h2>
+            <span class="panel-code" id="milestoneCount">0 / 4 달성</span>
+          </div>
+          <ul class="milestone-list" id="milestoneList"><li><span class="milestone-check">·</span><span class="milestone-copy"><strong>현금 흐름 안정</strong><span>가용 현금 ₩20조를 확보한다.</span></span></li><li><span class="milestone-check">·</span><span class="milestone-copy"><strong>사람이 만드는 속도</strong><span>직원 사기 80점을 달성한다.</span></span></li><li><span class="milestone-check">·</span><span class="milestone-copy"><strong>신뢰 기반 성장</strong><span>대중 신뢰 80점을 달성한다.</span></span></li><li><span class="milestone-check">·</span><span class="milestone-copy"><strong>사업 엔진 확장</strong><span>세 사업의 실행력을 70점 이상으로 높인다.</span></span></li></ul>
+        </section>
+      </div>
+
+      <footer class="game-footer">
+        <span>시뮬레이션 속 수치와 기업은 모두 허구입니다. 특정 인물이나 회사의 공식 제품이 아닙니다.</span>
+        <span>숫자 키 1–3으로 선택할 수 있습니다.</span>
+      </footer>
+    </main>
+  </div>
+
+
+</body></html>
